@@ -1,0 +1,12 @@
+THAILAND ENGLISH CAMP MISSION — V17 NETLIFY DEPLOYMENT
+
+1. Unzip the archive. In Netlify, manually deploy the folder that contains index.html.
+2. Enable Netlify Forms detection in the Netlify dashboard, then redeploy. The static form blueprint is named camp-application.
+3. Test with fictional information and confirm the submission appears in Forms > camp-application, including guardian participation, SIM request, emergency contact, and consent. Delete test submissions. Do not collect real applications until the workflow and privacy settings are verified.
+4. Confirm permissions for all photographs (including watermarked and third-party images), privacy and consent for minors, and finalized trip, entry, visa, medical and airline requirements before public launch.
+
+Official forms documentation: https://docs.netlify.com/manage/forms/setup/
+The ChatGPT Site preview does not send applications. Netlify submission delivery is not tested against your account.
+The packing checklist is stored locally in the browser. Donation links go to LWAT.
+
+V17 updates: July 1–7, 2027 mission dates, trilingual expandable itinerary, Taipei orientation and U.S. multi-city travel guidance.
