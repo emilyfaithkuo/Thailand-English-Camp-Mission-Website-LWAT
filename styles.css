@@ -283,8 +283,8 @@ footer{background:#232e28}.footer-brand{font-size:2rem}
 @media(prefers-reduced-motion:reduce){.motion-reveal{opacity:1!important;transform:none!important;transition:none!important}.hero-bg img,.landscape-band>img,.editorial-photo-row .photo img{transform:none}.map-story{height:auto}}
 
 /* V5 typography, gallery and interior page photography. Jost is bundled locally. */
-@font-face{font-family:Jost;src:url("assets/jost-regular.ttf") format("truetype");font-weight:400 500;font-display:swap}
-@font-face{font-family:Jost;src:url("assets/jost-bold.ttf") format("truetype");font-weight:600 800;font-display:swap}
+@font-face{font-family:Jost;src:url("jost-regular.ttf") format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:Jost;src:url("jost-bold.ttf") format("truetype");font-weight:600 800;font-display:swap}
 :root{font-family:Jost,"Noto Sans TC","Noto Sans Thai",Arial,sans-serif}
 body{font-size:1.05rem;line-height:1.65}
 nav a{font-weight:400;letter-spacing:.025em;font-size:.95rem}

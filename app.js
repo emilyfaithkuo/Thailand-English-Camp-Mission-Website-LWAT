@@ -14,7 +14,7 @@ const safeLink = value => {
 const safeImage = value => {
   if (!value) return "";
   if (safeLink(value)) return safeLink(value);
-  return /^assets\/[\w./-]+\.(jpe?g|png|webp|avif|gif)$/i.test(value) && !value.includes("..") ? value : "";
+  return /^[\w.-]+\.(jpe?g|png|webp|avif|gif)$/i.test(value) && !value.includes("..") ? value : "";
 };
 const link = (page,label,style="primary") => `<a class="button ${style}" href="#${page}">${esc(label)}</a>`;
 function external(url,label,disabled){
@@ -28,7 +28,7 @@ function photo(key, description, type="landscape", override=""){
  : `<figure class="photo placeholder ${type}"><div class="scene" aria-hidden="true"><span class="sun"></span><span class="ridge one"></span><span class="ridge two"></span><span class="ridge three"></span><span class="path"></span></div><figcaption><span class="placeholder-mark" aria-hidden="true">＋</span><span><strong>${esc(COPY[language][type==="exodus"?"illustration":"photo"])}</strong><small>${esc(description)}</small></span></figcaption></figure>`;
 }
 function cinematicPhoto(file, alt, style=""){
- return `<section class="container page-photography ${style}"><figure class="photo parallax-photo real"><img src="assets/${esc(file)}" alt="${esc(alt)}" data-parallax loading="eager"></figure></section>`;
+ return `<section class="container page-photography ${style}"><figure class="photo parallax-photo real"><img src="${esc(file)}" alt="${esc(alt)}" data-parallax loading="eager"></figure></section>`;
 }
 function titleBlock(label,title,intro) {
  return `<section class="page-head container"><h1>${esc(title)}</h1><p class="lead">${esc(intro)}</p></section>`;
@@ -37,7 +37,7 @@ function featureCards(items, className="") {
  return `<div class="feature-grid ${className}">${items.map(item=>`<article class="feature"><h3>${esc(item[item.length-2])}</h3><p>${esc(item[item.length-1])}</p></article>`).join("")}</div>`;
 }
 function renderHeader(t){
- $("header").innerHTML=`<div class="container nav-wrap"><a class="brand" href="#home"><img class="lwat-mark" src="assets/lwat-logo.webp" alt="LWAT"><span class="brand-text"><strong>${esc(t.name)}</strong><small>${esc(t.nameSub)}</small></span></a><button class="menu-toggle" type="button" aria-expanded="${menuOpen}" aria-controls="navigation">${esc(t.menu)} <span aria-hidden="true">☰</span></button><nav id="navigation" class="${menuOpen?"open":""}" aria-label="${esc(t.menu)}">${PAGES.map(p=>`<a href="#${p}" ${p==="volunteer"?'class="nav-join"':''} ${p===activePage?'aria-current="page"':''}>${esc(t.nav[p])}</a>`).join("")}</nav><div class="languages" aria-label="${esc(t.lang)}"><button type="button" data-language="en" lang="en" aria-pressed="${language==="en"}">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="${language==="zh"}">繁中</button><button type="button" data-language="th" lang="th" aria-pressed="${language==="th"}">ไทย</button></div></div>`;
+ $("header").innerHTML=`<div class="container nav-wrap"><a class="brand" href="#home"><img class="lwat-mark" src="lwat-logo.webp" alt="LWAT"><span class="brand-text"><strong>${esc(t.name)}</strong><small>${esc(t.nameSub)}</small></span></a><button class="menu-toggle" type="button" aria-expanded="${menuOpen}" aria-controls="navigation">${esc(t.menu)} <span aria-hidden="true">☰</span></button><nav id="navigation" class="${menuOpen?"open":""}" aria-label="${esc(t.menu)}">${PAGES.map(p=>`<a href="#${p}" ${p==="volunteer"?'class="nav-join"':''} ${p===activePage?'aria-current="page"':''}>${esc(t.nav[p])}</a>`).join("")}</nav><div class="languages" aria-label="${esc(t.lang)}"><button type="button" data-language="en" lang="en" aria-pressed="${language==="en"}">EN</button><button type="button" data-language="zh" lang="zh-Hant" aria-pressed="${language==="zh"}">繁中</button><button type="button" data-language="th" lang="th" aria-pressed="${language==="th"}">ไทย</button></div></div>`;
  $("header").querySelector(".menu-toggle").addEventListener("click",()=>{menuOpen=!menuOpen; const nav=$("navigation");nav.classList.toggle("open",menuOpen);$("header").querySelector(".menu-toggle").setAttribute("aria-expanded",String(menuOpen));});
  $("header").querySelectorAll("[data-language]").forEach(btn=>btn.addEventListener("click",()=>{ language=btn.dataset.language;try{localStorage.setItem("camp-language",language)}catch{};menuOpen=false;render(false);$("header").querySelector(`[data-language="${language}"]`).focus();}));
  $("header").querySelectorAll("nav a,.brand").forEach(a=>a.addEventListener("click",()=>{menuOpen=false;$("navigation").classList.remove("open");$("header").querySelector(".menu-toggle").setAttribute("aria-expanded","false");}));
@@ -47,23 +47,23 @@ function renderFooter(t){
 }
 function home(t){
  const h=t.home;
- return `<section class="cinematic-hero"><div class="hero-bg" data-parallax><img src="assets/chiang-rai-hills.webp" alt="${esc(SETTINGS.photoAlt.hero[language])}" fetchpriority="high"></div><div class="hero-shade"></div><div class="container hero-editorial"><h1>${esc(h.title).replace(/\n/g,"<br>")}</h1><p class="hero-motto">${esc(h.missionTitle)}</p><p class="lead">${esc(h.intro)}</p><div class="actions">${link("application",V7[language].apply,"primary hero-apply")}</div></div><span class="hero-location">${esc(h.heroCaption)}</span></section>
+ return `<section class="cinematic-hero"><div class="hero-bg" data-parallax><img src="chiang-rai-hills.webp" alt="${esc(SETTINGS.photoAlt.hero[language])}" fetchpriority="high"></div><div class="hero-shade"></div><div class="container hero-editorial"><h1>${esc(h.title).replace(/\n/g,"<br>")}</h1><p class="hero-motto">${esc(h.missionTitle)}</p><p class="lead">${esc(h.intro)}</p><div class="actions">${link("application",V7[language].apply,"primary hero-apply")}</div></div><span class="hero-location">${esc(h.heroCaption)}</span></section>
  <section class="scripture-band"><div class="container scripture-inner"><blockquote>${esc(t.verse)}</blockquote><p class="eyebrow">${esc(t.verseLabel)}</p></div></section>
- <section class="section mission-band"><div class="container"><div class="section-heading split"><h2>${esc(h.missionTitle)}</h2><div><p>${esc(h.missionBody)}</p><a class="text-link" href="#mission">${esc(h.readMission)}</a></div></div><div class="editorial-photo-row"><figure class="photo real"><img src="assets/v7-home-girls.webp" alt="${esc(V7[language].girls)}" loading="lazy" data-parallax></figure><figure class="photo real"><img src="assets/v7-home-school.webp" alt="${esc(V7[language].school)}" loading="lazy" data-parallax></figure></div>${featureCards(h.pillars)}</div></section>
- <section class="map-story" id="map-story"><div class="map-sticky"><div class="container map-layout"><div class="map-copy"><h2>${esc(t.mapTitle)}</h2><p>${esc(t.mapText)}</p><div class="actions">${link("faq",V10[language].faqButton,"secondary faq-home-cta")}</div></div><div class="map-stage"><img class="map-reveal" src="assets/journal-fd75eb18-08cc-4cc3-af2f-c5fc365c4702-2-1.webp" alt="${esc({en:"Camp participants smiling during a circle game",zh:"營會學員在團體遊戲中展露笑容",th:"ผู้เข้าค่ายยิ้มระหว่างเล่นเกมเป็นวงกลม"}[language])}"><canvas id="map-canvas" aria-hidden="true"></canvas><span class="map-pin-label">${esc(t.mapCaption)}</span></div></div></div></section>
+ <section class="section mission-band"><div class="container"><div class="section-heading split"><h2>${esc(h.missionTitle)}</h2><div><p>${esc(h.missionBody)}</p><a class="text-link" href="#mission">${esc(h.readMission)}</a></div></div><div class="editorial-photo-row"><figure class="photo real"><img src="v7-home-girls.webp" alt="${esc(V7[language].girls)}" loading="lazy" data-parallax></figure><figure class="photo real"><img src="v7-home-school.webp" alt="${esc(V7[language].school)}" loading="lazy" data-parallax></figure></div>${featureCards(h.pillars)}</div></section>
+ <section class="map-story" id="map-story"><div class="map-sticky"><div class="container map-layout"><div class="map-copy"><h2>${esc(t.mapTitle)}</h2><p>${esc(t.mapText)}</p><div class="actions">${link("faq",V10[language].faqButton,"secondary faq-home-cta")}</div></div><div class="map-stage"><img class="map-reveal" src="journal-fd75eb18-08cc-4cc3-af2f-c5fc365c4702-2-1.webp" alt="${esc({en:"Camp participants smiling during a circle game",zh:"營會學員在團體遊戲中展露笑容",th:"ผู้เข้าค่ายยิ้มระหว่างเล่นเกมเป็นวงกลม"}[language])}"><canvas id="map-canvas" aria-hidden="true"></canvas><span class="map-pin-label">${esc(t.mapCaption)}</span></div></div></div></section>
  <section class="section container video-feature"><div class="video-intro"><h2>${esc(t.videoTitle)}</h2><p>${esc(t.videoIntro)}</p>${link("archives",h.archiveButton,"secondary")}</div>${videoCard(t,SETTINGS.videos[0],true)}</section>
- <section class="landscape-band"><img src="assets/journal-img-0977.webp" alt="${esc(t.landscapeCaption)}" loading="lazy" data-parallax><div class="landscape-caption container"><h2>${esc(t.landscapeTitle)}</h2></div></section>
+ <section class="landscape-band"><img src="journal-img-0977.webp" alt="${esc(t.landscapeCaption)}" loading="lazy" data-parallax><div class="landscape-caption container"><h2>${esc(t.landscapeTitle)}</h2></div></section>
  <section class="section container"><div class="story-feature">${photo("camp",t.camp.photo,"exodus")}<div class="story-copy"><h2>${esc(h.campTitle)}</h2><p>${esc(h.campBody)}</p><p class="home-trip-date">${esc(SETTINGS.campDates[language])}</p>${link("camp",h.campButton)}</div></div></section>
- <section class="section archive-band"><div class="container archive-teaser"><div><h2>${esc(h.archiveTitle)}</h2><p>${esc(h.archiveBody)}</p>${link("archives",h.archiveButton,"secondary")}</div>${photo("archive",V5[language].homeJourneyAlt,"memory","assets/home-creation-performance.webp")}</div></section>
+ <section class="section archive-band"><div class="container archive-teaser"><div><h2>${esc(h.archiveTitle)}</h2><p>${esc(h.archiveBody)}</p>${link("archives",h.archiveButton,"secondary")}</div>${photo("archive",V5[language].homeJourneyAlt,"memory","home-creation-performance.webp")}</div></section>
  <section class="section container callout"><h2>${esc(h.involveTitle)}</h2><p>${esc(h.involveBody)}</p><div class="actions">${link("volunteer",h.join)}${link("support",h.support,"secondary")}</div></section>`;
 }
 function mission(t){
  const m=t.mission,v=V7[language];
- const pic=(file,i)=>`<figure class="photo parallax-photo real"><img src="assets/${file}" alt="${esc(v.missionAlt[i])}" loading="lazy" data-parallax></figure>`;
+ const pic=(file,i)=>`<figure class="photo parallax-photo real"><img src="${file}" alt="${esc(v.missionAlt[i])}" loading="lazy" data-parallax></figure>`;
  return titleBlock(m.label,m.title,m.intro)+`<section class="container mission-narrative"><article class="mission-chapter"><div><h2>${esc(v.mission[0][0])}</h2><p>${esc(v.mission[0][1])}</p></div><div class="mission-pair">${pic("v7-mission-doctor.webp",0)}${pic("v7-mission-community.webp",1)}</div></article><article class="mission-chapter reverse"><div><h2>${esc(v.mission[1][0])}</h2><p>${esc(v.mission[1][1])}</p></div>${pic("v7-mission-eye.webp",2)}</article><article class="mission-chapter"><div><h2>${esc(v.mission[2][0])}</h2><p>${esc(v.mission[2][1])}</p></div>${pic("v7-mission-classroom.webp",3)}</article></section><section class="section mission-band"><div class="container split"><h2>${esc(m.partnerTitle)}</h2><div><p>${esc(m.partnerBody)}</p><div class="actions"><a class="button primary" href="https://www.lwat.org.tw/" target="_blank" rel="noopener noreferrer">${esc(t.organizationLink)}</a>${link("camp",m.cta,"secondary")}</div></div></div></section>`;
 }
 function storyArt(index){
- return `<figure class="exodus-art"><img src="assets/${STORY_ART[index]}" alt="${esc(FAQ[language].art[index])}" loading="lazy" decoding="async"></figure>`;
+ return `<figure class="exodus-art"><img src="${STORY_ART[index]}" alt="${esc(FAQ[language].art[index])}" loading="lazy" decoding="async"></figure>`;
 }
 function tripItinerary(){
  const a=ITINERARY[language];
@@ -80,7 +80,7 @@ function camp(t){
 }
 function stationCards(together=false){
  const v=V10[language],files=["v10-00.webp","v10-01.webp","v10-02.webp","v10-03.webp",null,"v10-04.webp","v10-05.webp"];
- return '<div class="station-grid '+(together?'station-together':'')+'">'+v.stations.map(([name,category,desc],i)=>{if(together?i<5:i>=5)return "";return `<article class="station-card ${i===4?'station-new':''}"><div class="station-copy"><p class="station-category">${esc(category)}</p><h3>${esc(name)}</h3><p>${esc(desc)}</p></div>${files[i]?`<figure class="station-image"><img src="assets/${files[i]}" alt="${esc(category+' · '+v.past)}" loading="lazy"></figure>`:''}</article>`}).join("")+'</div>';
+ return '<div class="station-grid '+(together?'station-together':'')+'">'+v.stations.map(([name,category,desc],i)=>{if(together?i<5:i>=5)return "";return `<article class="station-card ${i===4?'station-new':''}"><div class="station-copy"><p class="station-category">${esc(category)}</p><h3>${esc(name)}</h3><p>${esc(desc)}</p></div>${files[i]?`<figure class="station-image"><img src="${files[i]}" alt="${esc(category+' · '+v.past)}" loading="lazy"></figure>`:''}</article>`}).join("")+'</div>';
 }
 function faqIcon(name){
  const paths={
@@ -98,7 +98,7 @@ function faqIcon(name){
  return `<svg class="faq-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 }
 function faqMedia(i){
- const v=V10[language],p=(file,alt)=>`<button class="faq-image-button" data-faq-photo="assets/${file}" aria-label="${esc(alt)}" type="button"><img src="assets/${file}" alt="${esc(alt)}" loading="lazy"></button>`;
+ const v=V10[language],p=(file,alt)=>`<button class="faq-image-button" data-faq-photo="${file}" aria-label="${esc(alt)}" type="button"><img src="${file}" alt="${esc(alt)}" loading="lazy"></button>`;
  const links=`<p class="faq-sources"><a href="https://wwwnc.cdc.gov/travel/destinations/traveler/none/thailand" target="_blank" rel="noopener noreferrer">CDC · Thailand</a> · <a href="https://www.cdc.gov/yellow-book/hcp/asia/thailand.html" target="_blank" rel="noopener noreferrer">CDC Yellow Book</a></p>`;
  
  if(i===1){
@@ -124,7 +124,7 @@ function archives(t){
 }
 function volunteer(t){
  const v=t.volunteer,f=V7[language];
- return titleBlock(v.label,v.title,v.intro)+`<section class="container page-photography v7-diptych"><figure class="photo parallax-photo real"><img src="assets/journal-img-3784-2.webp" alt="${esc(V5[language].photoAlt[0])}" data-parallax></figure><figure class="photo parallax-photo real"><img src="assets/v7-team-truck.webp" alt="${esc(f.team)}" data-parallax></figure></section><section class="container two-panel"><div><h2>${esc(v.roleTitle)}</h2><div class="stacked-features">${v.roles.map(([a,b])=>`<article><h3>${esc(a)}</h3><p>${esc(b)}</p></article>`).join("")}</div></div><aside class="action-panel"><h2>${esc(v.processTitle)}</h2><ol class="process">${v.process.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="small-note">${esc(v.note)}</p>${link("application",f.apply)}</aside></section>`+application(t);
+ return titleBlock(v.label,v.title,v.intro)+`<section class="container page-photography v7-diptych"><figure class="photo parallax-photo real"><img src="journal-img-3784-2.webp" alt="${esc(V5[language].photoAlt[0])}" data-parallax></figure><figure class="photo parallax-photo real"><img src="v7-team-truck.webp" alt="${esc(f.team)}" data-parallax></figure></section><section class="container two-panel"><div><h2>${esc(v.roleTitle)}</h2><div class="stacked-features">${v.roles.map(([a,b])=>`<article><h3>${esc(a)}</h3><p>${esc(b)}</p></article>`).join("")}</div></div><aside class="action-panel"><h2>${esc(v.processTitle)}</h2><ol class="process">${v.process.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="small-note">${esc(v.note)}</p>${link("application",f.apply)}</aside></section>`+application(t);
 }
 function support(t){
  const s=t.support;
@@ -158,7 +158,7 @@ function faq(t){
  const checklist=()=>`<div class="packing-panel"><div class="packing-head"><span id="packing-count" role="status" aria-live="polite">${packed.size} / ${f.packing.length} ${esc(f.packed)}</span><button type="button" class="packing-reset" id="packing-reset">${esc(f.reset)}</button></div><progress id="packing-progress" max="${f.packing.length}" value="${packed.size}" aria-label="${esc(f.packed)}"></progress><ul class="packing-list">${f.packing.map((item,i)=>`<li><label><input type="checkbox" data-pack="${i}" ${packed.has(i)?"checked":""}><span>${esc(item)}</span></label></li>`).join("")}</ul><p class="small-note">${esc(f.local)}</p></div>`;
  const row=i=>`<article class="faq-item"><h3><button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-${i}" id="faq-question-${i}"><span>${esc(f.questions[i][0])}</span><span class="faq-plus" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-${i}" inert><div class="faq-answer-inner">${faqParagraphs(f.questions[i][1],i)}${(f.details[i]||[]).map(detail=>faqParagraphs(detail,i)).join("")}${i===5?day()+`<p class="schedule-note">${esc(f.scheduleNote)}</p>`:i===7?checklist():""}${faqMedia(i)}${[1,10].includes(i)?`<div class="faq-itinerary-link">${link("itinerary",ITINERARY[language].view,"secondary")}</div>`:""}</div></div></article>`;
  const accents=["faq-mango-sticky-rice.webp","faq-mangosteen.webp","faq-durian.jpeg","faq-elephants.webp"];
- const accent=(file,side,extra="")=>`<div aria-hidden="true" class="faq-decor faq-decor-${side} ${extra}"><img src="assets/${file}" alt="" data-parallax loading="lazy" decoding="async"></div>`;
+ const accent=(file,side,extra="")=>`<div aria-hidden="true" class="faq-decor faq-decor-${side} ${extra}"><img src="${file}" alt="" data-parallax loading="lazy" decoding="async"></div>`;
  return `<div class="faq-journey"><div class="faq-hero">${accent("faq-rambutan.webp","right","faq-decor-rambutan")}${titleBlock(f.label,f.title,f.intro)}</div><section class="container faq-wrap">${[[1,6,16,7,8,11],[0,2,3,10,12],[4,5,9],[13,14,15]].map((ids,i)=>`<div class="faq-group">${accent(accents[i],i%2===0?"left":"right",i===3?"faq-decor-elephant":"")}<h2>${esc(f.groups[i])}</h2><div class="faq-rows">${ids.map(row).join("")}</div></div>`).join("")}<div class="faq-contact"><h2>${esc(f.ask)}</h2><p>${SETTINGS.contactEmails.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(" · ")}</p>${link("application",V7[language].apply)}</div></section></div><dialog id="faq-photo-modal" class="faq-photo-modal"><button type="button" aria-label="${esc(language==="zh"?"關閉":language==="th"?"ปิด":"Close")}">×</button><img alt=""></dialog>`;
 }
 function setupFAQ(){
@@ -178,7 +178,7 @@ function setupFAQ(){
 }
 function videoCard(t, entry, featured=false){
  const [file,poster,en,zh,th]=entry; const caption=language==="zh"?zh:language==="th"?th:en;
- return `<figure class="camp-video ${featured?"featured":""}"><video controls preload="none" playsinline poster="assets/${esc(poster)}" aria-label="${esc(caption)}"><source src="assets/${esc(file)}" type="video/mp4"></video><figcaption>${esc(caption)}</figcaption></figure>`;
+ return `<figure class="camp-video ${featured?"featured":""}"><video controls preload="none" playsinline poster="${esc(poster)}" aria-label="${esc(caption)}"><source src="${esc(file)}" type="video/mp4"></video><figcaption>${esc(caption)}</figcaption></figure>`;
 }
 function mediaArchive(t){
  const label=language==="th"?"ปิด":language==="zh"?"關閉":"Close";
@@ -186,13 +186,13 @@ function mediaArchive(t){
  const next=language==="th"?"ถัดไป":language==="zh"?"下一張":"Next";
  const loc=([file,en,zh,th])=>language==="zh"?zh:language==="th"?th:en;
  
- const gallery=(items,offset)=>items.map((v,i)=>`<figure><button class="gallery-photo" type="button" data-gallery="${i+offset}" aria-label="${esc(loc(v))}"><img src="assets/${esc(v[0])}" alt="${esc(loc(v))}" loading="lazy"></button></figure>`).join("");
- return `<section class="section container"><div class="section-heading"><h2>${esc(t.videoTitle)}</h2><p>${esc(t.videoIntro)}</p></div>${videoCard(t,SETTINGS.videos[0],true)}<h3 class="media-heading">${esc(t.videosMore)}</h3><div class="video-grid">${SETTINGS.videos.slice(1).map(v=>videoCard(t,v)).join("")}</div><h2 class="media-heading">${esc(t.galleryTitle)}</h2><details class="photo-album"><summary><div class="album-preview"><img src="assets/journal-img-0983.webp" alt="" loading="lazy"></div><div class="album-title"><h3>${esc(V5[language].album)}</h3><p>${SETTINGS.gallery.length} ${esc(V5[language].photoCount)}</p></div><span class="album-toggle" aria-hidden="true"></span></summary><div class="photo-gallery">${gallery(SETTINGS.gallery,0)}</div></details><p class="small-note">${esc(t.privateMedia)}</p><dialog id="gallery-modal"><button id="gallery-close" type="button">${esc(label)} ×</button><div class="gallery-view"><img id="gallery-large" alt=""></div><div class="gallery-controls"><button id="gallery-prev" type="button">${esc(prev)}</button><span id="gallery-count"></span><button id="gallery-next" type="button">${esc(next)}</button></div></dialog></section>`;
+ const gallery=(items,offset)=>items.map((v,i)=>`<figure><button class="gallery-photo" type="button" data-gallery="${i+offset}" aria-label="${esc(loc(v))}"><img src="${esc(v[0])}" alt="${esc(loc(v))}" loading="lazy"></button></figure>`).join("");
+ return `<section class="section container"><div class="section-heading"><h2>${esc(t.videoTitle)}</h2><p>${esc(t.videoIntro)}</p></div>${videoCard(t,SETTINGS.videos[0],true)}<h3 class="media-heading">${esc(t.videosMore)}</h3><div class="video-grid">${SETTINGS.videos.slice(1).map(v=>videoCard(t,v)).join("")}</div><h2 class="media-heading">${esc(t.galleryTitle)}</h2><details class="photo-album"><summary><div class="album-preview"><img src="journal-img-0983.webp" alt="" loading="lazy"></div><div class="album-title"><h3>${esc(V5[language].album)}</h3><p>${SETTINGS.gallery.length} ${esc(V5[language].photoCount)}</p></div><span class="album-toggle" aria-hidden="true"></span></summary><div class="photo-gallery">${gallery(SETTINGS.gallery,0)}</div></details><p class="small-note">${esc(t.privateMedia)}</p><dialog id="gallery-modal"><button id="gallery-close" type="button">${esc(label)} ×</button><div class="gallery-view"><img id="gallery-large" alt=""></div><div class="gallery-controls"><button id="gallery-prev" type="button">${esc(prev)}</button><span id="gallery-count"></span><button id="gallery-next" type="button">${esc(next)}</button></div></dialog></section>`;
 }
 function setupGallery(){
  const modal=$("gallery-modal");if(!modal)return;
  const items=SETTINGS.gallery;let i=0,last;
- const show=()=>{const v=items[i];const caption=v[language==="zh"?2:language==="th"?3:1];$("gallery-large").src="assets/"+v[0];$("gallery-large").alt=caption;$("gallery-count").textContent=(i+1)+" / "+items.length};
+ const show=()=>{const v=items[i];const caption=v[language==="zh"?2:language==="th"?3:1];$("gallery-large").src=""+v[0];$("gallery-large").alt=caption;$("gallery-count").textContent=(i+1)+" / "+items.length};
  const step=d=>{i=(i+d+items.length)%items.length;show()};
  document.querySelectorAll("[data-gallery]").forEach(b=>b.addEventListener("click",()=>{last=b;i=Number(b.dataset.gallery);show();modal.showModal();$("gallery-close").focus()}));
  $("gallery-close").onclick=()=>modal.close();$("gallery-prev").onclick=()=>step(-1);$("gallery-next").onclick=()=>step(1);modal.addEventListener("close",()=>last?.focus());modal.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});

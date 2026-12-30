@@ -2,7 +2,7 @@
   START HERE: Edit camp details and links in SETTINGS, then edit the English
   and Traditional Chinese sections below. Keep both languages up to date.
   Leave unconfirmed fields empty. Relative image paths, e.g.
-  "assets/camp-hero.jpg", are supported. Never put private information here.
+  "camp-hero.jpg", are supported. Never put private information here.
 */
 const SETTINGS = {
   registrationUrl: "", // Paste approved HTTPS Google Form link
@@ -20,7 +20,7 @@ const SETTINGS = {
     archive: {en:"Past camp photograph",zh:"歷年營會照片"}
   },
   // Add a completed trip here (with permission to publish its images).
-  // Example structure: {year:"2026", title:{en:"Camp title",zh:"營會主題"}, summary:{en:"Approved recap",zh:"核准的回顧"}, image:"assets/2026.jpg", link:"https://..."}
+  // Example structure: {year:"2026", title:{en:"Camp title",zh:"營會主題"}, summary:{en:"Approved recap",zh:"核准的回顧"}, image:"2026.jpg", link:"https://..."}
   archives: []
 };
 
@@ -161,9 +161,9 @@ const COPY = {
    LWAT and participants have approved public release. */
 SETTINGS.organizationUrl = "https://www.lwat.org.tw/";
 SETTINGS.registrationEmbedUrl = ""; // Approved Google Forms EMBED URL, not an edit URL.
-SETTINGS.photo.hero = "assets/creation-celebration.webp";
-SETTINGS.photo.mission = "assets/creation-art.webp";
-SETTINGS.photo.archive = "assets/creation-group.webp";
+SETTINGS.photo.hero = "creation-celebration.webp";
+SETTINGS.photo.mission = "creation-art.webp";
+SETTINGS.photo.archive = "creation-group.webp";
 SETTINGS.photoAlt.hero = {en:"Camp participants holding their Creation-themed craft projects",zh:"孩子與同工展示創世記主題手作品"};
 SETTINGS.photoAlt.mission = {en:"An interactive Creation story lesson with a colorful mural",zh:"同工以彩色壁畫帶領創造故事互動課程"};
 SETTINGS.photoAlt.archive = {en:"Group photo from the first English camp",zh:"首屆英語營團體合照"};
@@ -189,7 +189,7 @@ SETTINGS.videos = [
 SETTINGS.archives = [{
  year:"2025",title:{en:"Creation · In the beginning",zh:"創世記 · 起初"},
  summary:{en:"Our first Thailand English Camp explored God's creation through Bible storytelling, English lessons, crafts, songs and group games. These memories show children and volunteers learning and creating together.",zh:"首屆泰國英語營以創造為主題，透過聖經故事、英語課程、美勞、歌曲與團體遊戲，一起探索上帝的創造。照片與影片記錄了孩子和同工共同學習、創作的時光。"},
- image:"assets/creation-group.webp",link:""
+ image:"creation-group.webp",link:""
 }];
 Object.assign(COPY.en,{
  nameSub:"Light of the World Association Taiwan",
@@ -241,7 +241,7 @@ Object.assign(COPY.zh.mission,{
 });
 
 // V3: editorial direction, original camp and landscape photography.
-Object.assign(SETTINGS.photo,{hero:"assets/chiang-rai-hills.webp",camp:"assets/exodus.jpg"});
+Object.assign(SETTINGS.photo,{hero:"chiang-rai-hills.webp",camp:"exodus.jpg"});
 SETTINGS.photoAlt.hero={en:"Green hills in Chiang Rai, northern Thailand",zh:"泰國清萊翠綠的山丘",th:"ภูเขาสีเขียวในจังหวัดเชียงราย"};
 SETTINGS.photoAlt.camp={en:"Illustration of Moses and the Israelites at the Red Sea",zh:"摩西與以色列人渡紅海的插畫",th:"ภาพประกอบโมเสสและชาวอิสราเอลที่ทะเลแดง"};
 COPY.en.home.title="A light beyond\nborders.";
