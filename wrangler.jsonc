@@ -1,0 +1,17 @@
+{
+  "name": "thailand-english-camp-mission-website-lwat",
+  "main": "camp-worker.mjs",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "keep_vars": true,
+  "build": {
+    "command": "node build-static.mjs"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}
