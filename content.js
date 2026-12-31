@@ -287,8 +287,8 @@ SETTINGS.scenery=[["chiang-rai-hills.webp", "Chiang Rai · Northern Thailand", "
 
 // V5: factual Exodus story summaries, locations, six activity types, and archive labels.
 SETTINGS.campLocation={en:"Chiang Rai, Thailand",zh:"泰國清萊",th:"เชียงราย ประเทศไทย"};
-SETTINGS.contactEmail="emilykuo@unc.edu";
-SETTINGS.contactEmails=["emilykuo@unc.edu","kakuvictor@gmail.com"];
+SETTINGS.contactEmail="lwat20161021@gmail.com";
+SETTINGS.contactEmails=["lwat20161021@gmail.com"];
 const STORY_REFS=["Exodus 2:1–10","Exodus 2:11–22","Exodus 3:1–15","Exodus 5–10","Exodus 11–12","Exodus 14"];
 const V5={
  en:{beauty:"The beauty of northern Thailand",questions:"Questions or clarifications? Contact",album:"2025 Creation Camp",photoCount:"photographs",stations:"Four activity stations",together:"Gathered activities",scripture:"Exodus",
@@ -628,5 +628,36 @@ const ITINERARY={
  travel:["ทีมจะออกเดินทางจากไทเปไปกรุงเทพฯ วันที่ 1 กรกฎาคม 2027 วันที่ 7 กรกฎาคม ผู้ร่วมทีมจากสหรัฐฯ จะออกเดินทางกลับจากกรุงเทพฯ ส่วนสมาชิกจากไต้หวันจะเดินทางกลับไต้หวัน","แนะนำให้ผู้ร่วมทีมจากสหรัฐฯ ค้นหาตั๋วหลายเมือง (Multi-city) โดยมาถึงไทเปก่อนเริ่มพันธกิจและออกเดินทางจากกรุงเทพฯ หลังสิ้นสุดการเดินทาง","เส้นทางตัวอย่างจากการค้นหาแบบหลายเมืองใน Skyscanner วันที่ 30 ธันวาคม 2026 โปรดจองเมื่อทีมยืนยันแผนการเดินทางแล้ว การจองล่วงหน้าอาจมีทางเลือกมากกว่า"],
  legs:[["28 มิถุนายน","MCI → TPE"],["7 กรกฎาคม","BKK → MCI"]],
  airline:"การบินไทย · เที่ยวบินเบื้องต้น · เวลาท้องถิ่น"
+ }
+};
+
+// Gathered activity: Burgers and Blessings.
+const BURGERS = {
+ en:{
+  title:"Burgers and Blessings", intro:"A simple meal, shared with love, to end our time together.",
+  more:"Read the story behind this tradition", alt:"Camp participants and volunteers holding burgers and gifts at the end of camp",
+  story:[
+   "Many children in the communities we serve grow up in families facing financial hardship and challenging living conditions. Local pastors shared with us that many had never had a burger before because their families could not afford one.",
+   "When our mission leaders heard this, they suggested buying burgers from a local KFC and sharing them with the children after the camp activities, before they headed home.",
+   "And so a new tradition, affectionately named Burgers and Blessings, was born. We look forward to continuing it at our 2027 camp!"
+  ]
+ },
+ zh:{
+  title:"Burgers and Blessings｜漢堡與祝福", intro:"用一份充滿愛的簡單餐點，為相聚的時光畫下溫暖的句點。",
+  more:"閱讀這個活動背後的故事", alt:"營會結束時，孩子們與同工手拿漢堡及小禮物合影",
+  story:[
+   "我們所服事的社區中，許多孩子的家庭面臨經濟困難，生活條件也較為艱辛。當地牧者分享，有不少孩子因為家中無法負擔費用，從來沒有吃過漢堡。",
+   "短宣隊的領隊得知後，便提議向當地的肯德基購買漢堡，在一天的營隊活動結束後、孩子們回家前，與他們分享這份餐點。",
+   "於是，我們親切地將這項新活動命名為「漢堡與祝福」。我們期待在 2027 年的營隊繼續延續這份傳統！"
+  ]
+ },
+ th:{
+  title:"Burgers and Blessings | เบอร์เกอร์และพระพร", intro:"ปิดท้ายเวลาที่เราได้อยู่ร่วมกันด้วยอาหารมื้อเรียบง่ายที่แบ่งปันด้วยความรัก",
+  more:"อ่านเรื่องราวเบื้องหลังกิจกรรมนี้", alt:"เด็ก ๆ และอาสาสมัครถือเบอร์เกอร์และของขวัญหลังจบกิจกรรมค่าย",
+  story:[
+   "เด็กหลายคนในชุมชนที่เราไปรับใช้เติบโตในครอบครัวที่ประสบปัญหาทางเศรษฐกิจและมีสภาพความเป็นอยู่ที่ยากลำบาก ศิษยาภิบาลท้องถิ่นเล่าให้เราฟังว่าเด็กหลายคนไม่เคยรับประทานเบอร์เกอร์ เพราะครอบครัวไม่สามารถซื้อให้ได้",
+   "เมื่อผู้นำทีมพันธกิจได้ยินเรื่องนี้ จึงเสนอให้ซื้อเบอร์เกอร์จากร้าน KFC ในท้องถิ่นมาแบ่งปันให้เด็ก ๆ หลังจากจบกิจกรรมค่ายในแต่ละวัน ก่อนที่พวกเขาจะกลับบ้าน",
+   "กิจกรรมใหม่ที่เราเรียกด้วยความรักว่า Burgers and Blessings หรือเบอร์เกอร์และพระพร จึงถือกำเนิดขึ้น และเราตั้งใจจะสานต่อกิจกรรมนี้ในค่ายปี 2027!"
+  ]
  }
 };

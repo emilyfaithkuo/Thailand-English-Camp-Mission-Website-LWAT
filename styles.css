@@ -808,3 +808,27 @@ nav a.nav-join:hover,nav a.nav-join[aria-current="page"]{background:#e8d092;colo
  .trip-body{padding:16px 12px 20px}.trip-flight{grid-template-columns:1fr;gap:5px;padding:12px}
  .trip-dates div{grid-template-columns:1fr;gap:3px}
 }
+
+/* V18: more shared memories, with the established editorial photo treatment. */
+.burgers-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin:20px 0 32px}
+.burgers-card .station-copy{padding:clamp(20px,3vw,34px)}
+.burgers-card .station-copy>p{color:var(--muted);margin-bottom:18px}
+.burgers-card .station-image{margin:18px;aspect-ratio:1.48}
+.burgers-card .station-image img{object-position:50% 57%}
+.burgers-expand{border-top:1px solid var(--line);border-bottom:0}
+.burgers-expand h4{margin:0}
+.burgers-expand .faq-toggle{padding:14px 0;font:inherit;color:var(--forest);font-weight:600;gap:12px}
+.burgers-expand .faq-answer-inner{padding:0}
+.burgers-expand .faq-answer-inner>p{font-size:1rem;line-height:1.75;margin:0 0 1em;color:var(--ink)}
+.faq-journey .faq-tail{position:relative;padding:42px 0 90px}
+.faq-journey .faq-tail .faq-contact{max-width:650px;margin-right:auto;background:linear-gradient(100deg,#e9e4d6 65%,#e9e4d6c7);position:relative}
+.faq-journey .faq-decor-team{top:auto;bottom:-8px;width:clamp(400px,48vw,730px);height:clamp(310px,34vw,510px);opacity:.95;mask-image:linear-gradient(to left,#000 0%,#000 25%,#000d 45%,#0005 66%,transparent 95%),linear-gradient(to bottom,transparent 0%,#0008 16%,#000 37%,#000 82%,#0005 97%,transparent 100%);mask-composite:intersect}
+.faq-journey .faq-decor-team img{height:100%;top:0;object-position:60% center}
+@media(max-width:1150px){.faq-journey .faq-tail .faq-contact{max-width:calc(100% - 110px)}}
+@media(max-width:760px){
+ .burgers-card{grid-template-columns:1fr;gap:0}
+ .burgers-card .station-image{margin:0 12px 12px;aspect-ratio:1.5}
+ .faq-journey .faq-tail{padding-top:10px;padding-bottom:186px}
+ .faq-journey .faq-tail .faq-contact{max-width:none}
+ .faq-journey .faq-decor-team{width:clamp(260px,80vw,480px);height:235px;bottom:0;opacity:.83;mask-image:linear-gradient(to left,#000 0%,#000 30%,#0008 68%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000b 27%,#000 68%,#000c 85%,transparent 100%);mask-composite:intersect}
+}
